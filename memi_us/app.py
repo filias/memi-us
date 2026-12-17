@@ -37,6 +37,13 @@ config = MemiConfig(
     ) + HOME_CARD_HTML,
     title="memi united states",
     subtitle="practise your memory",
+    # Search and link previews (see memi_engine/seo.py): what Google shows
+    # for the home page and for each category's landing page.
+    description="Free picture quiz about the United States: name the states, capitals, flags, landmarks, NBA and NFL teams and famous Americans.",
+    home_title="memi united states — US picture quiz: states, capitals, flags",
+    category_title="{category} picture quiz — {title}",
+    category_description="{category}: {count} cards to name from memory. {description}",
+    category_intro="{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
     favicon_color="#3C3B6E",
     sponsor_url="https://github.com/sponsors/filias",
     sponsor_text="sponsor",
