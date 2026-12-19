@@ -6,11 +6,12 @@ from memi_engine import MemiConfig, create_app
 
 import memi_us.providers  # noqa: F401
 
-# The home page opens on the menu, and its empty card shows the outline of the United States in its flag above
+# The home page opens on the menu, and its empty card shows the outline of the United States in one colour above
 # "pick a category". The engine has no setting for that, so this rides on
 # analytics_html (raw HTML at the bottom of every page, after app.js); loading
 # a category replaces the card's text, so the map goes with it.
-# static/flag-map-united-states.svg: Wikimedia Commons, "Flag-map of the United States.svg" by Дмитрий-5-Аверин, CC BY-SA 3.0.
+# static/map-united-states.png: the outline of Wikimedia Commons' "Flag-map of the
+# United States.svg" by Дмитрий-5-Аверин (CC BY-SA 3.0), in one colour.
 HOME_CARD_HTML = """
 <style>
     #status.home { width: 100%; text-align: center; }
@@ -21,7 +22,7 @@ HOME_CARD_HTML = """
     var status = document.getElementById('status');
     if (status && status.textContent.trim() === 'pick a category') {
         status.classList.add('home');
-        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/flag-map-united-states.svg" alt="United States">');
+        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/map-united-states.png" alt="United States">');
     }
 })();
 </script>
@@ -105,10 +106,10 @@ config = MemiConfig(
         <p>Short, frequent sessions outperform long ones &mdash; the
         <em>spacing effect</em>. A few minutes a day is enough.</p>
 
-        <p>Flag map on the home page: <a href="https://commons.wikimedia.org/wiki/File:Flag-map_of_the_United_States.svg">Дмитрий-5-Аверин</a>, CC BY-SA 3.0.</p>
+        <p>Map on the home page: the outline of a <a href="https://commons.wikimedia.org/wiki/File:Flag-map_of_the_United_States.svg">flag map by Дмитрий-5-Аверин</a>, CC BY-SA 3.0.</p>
     """,
-    # The "all done" card shows the same flag map as the home card.
-    done_html='<img class="home-map" src="/static/flag-map-united-states.svg" alt="United States">',
+    # The "all done" card shows the same map as the home card.
+    done_html='<img class="home-map" src="/static/map-united-states.png" alt="United States">',
 )
 
 instance_static = os.path.join(os.path.dirname(__file__), "..", "static")
