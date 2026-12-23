@@ -177,6 +177,7 @@ class MonumentsProvider(CategoryProvider):
 class PeopleProvider(CategoryProvider):
     key = "culture:people"
     items = PEOPLE_LIST
+    question = "who is it?"
 
     def get_tag(self, item):
         desc = images.get_wikipedia_description(item)
