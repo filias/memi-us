@@ -59,6 +59,7 @@ def _state_map(state):
 
 class StateFlagsProvider(CategoryProvider):
     key = "geography:states:flags"
+    image_outline = True  # a flag's white keeps apart from a white card
     items = STATE_LIST
     filters = {"region": STATE_REGIONS}
 
