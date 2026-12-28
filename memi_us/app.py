@@ -5,6 +5,7 @@ import os
 from memi_engine import MemiConfig, create_app
 
 import memi_us.providers  # noqa: F401
+from memi_us.descriptions import DESCRIPTIONS
 
 # The home page opens on the menu, and its empty card shows the outline of the United States in one colour above
 # "pick a category". The engine has no setting for that, so this rides on
@@ -45,6 +46,7 @@ config = MemiConfig(
     category_title="{category} picture quiz — {title}",
     category_description="{category}: {count} cards to name from memory. {description}",
     category_intro="{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
+    category_descriptions=DESCRIPTIONS,
     favicon_color="#3C3B6E",
     sponsor_url="https://github.com/sponsors/filias",
     sponsor_text="sponsor",
