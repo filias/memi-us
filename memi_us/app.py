@@ -47,6 +47,8 @@ config = MemiConfig(
     category_description="{category}: {count} cards to name from memory. {description}",
     category_intro="{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
     category_descriptions=DESCRIPTIONS,
+    # IndexNow (Bing and others): public by design, served at /<key>.txt.
+    indexnow_key="1b0213ab077d4c96906655385846cb2a",
     favicon_color="#3C3B6E",
     sponsor_url="https://github.com/sponsors/filias",
     sponsor_text="sponsor",
