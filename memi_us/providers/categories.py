@@ -1,5 +1,7 @@
 """US category providers."""
 
+from typing import ClassVar
+
 from memi_engine import CategoryProvider, ScientificNameProvider, register
 from memi_engine import images
 
@@ -178,6 +180,21 @@ class PeopleProvider(CategoryProvider):
     key = "culture:people"
     items = PEOPLE_LIST
     question = "who is it?"
+
+    # As they're best known, not as they look today: a Commons photograph
+    # from their years of fame instead of Wikipedia's recent one.
+    PHOTOS: ClassVar[dict[str, str]] = {
+        "Bob Dylan": "Bob Dylan 1963.jpg",
+        "Madonna": "Madonna Press Photo (1987).jpg",
+    }
+
+    def get_image(self, item):
+        found = images.get_wikipedia_image(item)
+        photo = self.PHOTOS.get(item)
+        picture = photo and images.get_commons_file_image(photo)
+        if picture:
+            return {**(found or {"name": item}), "image": picture["image"]}
+        return found
 
     def get_tag(self, item):
         desc = images.get_wikipedia_description(item)
